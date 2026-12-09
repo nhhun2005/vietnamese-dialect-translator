@@ -1,0 +1,19 @@
+F05 calibrated — Output Contract
+Python 3.13 (đã kiểm tra với Python 3.13.18).
+
+Giải nén cùng thư mục rồi cài phụ thuộc:
+    python -m pip install -r requirements.txt
+
+Chạy Python từ thư mục đã giải nén:
+    import json
+    from dialect_inference import load_predictor
+    predictor = load_predictor()
+    text = "Hôm nay tôi đi mua một quyển sách."
+    print(json.dumps(predictor.predict_probabilities(text), ensure_ascii=False))
+    print(json.dumps(predictor.predict_top_k(text, k=3), ensure_ascii=False))
+    print(predictor.predict_dialect(text))
+
+predict_probabilities trả 6 mục {label, probability}, giảm dần, trên thang 0–1.
+predict_top_k trả nguyên k mục đầu, với k trong 1–6.
+predict_dialect hỗ trợ một chuỗi hoặc danh sách chuỗi không rỗng.
+Chỉ nạp gói joblib từ nguồn tin cậy.
