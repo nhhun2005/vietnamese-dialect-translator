@@ -1,7 +1,2 @@
 /.env
-
-/models/phowhisper-medium-int8-ov/
-/models/**/*.safetensors
-/models/**/*.joblib
-/models/**/*.npz
-/models/**/*.bin
+/models/
